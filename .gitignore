@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+# local build output (the committed STLs live in hardware/case/stl/)
+build/
+/tmp/

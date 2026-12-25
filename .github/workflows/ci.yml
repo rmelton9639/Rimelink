@@ -1,0 +1,31 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  software:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python and shell syntax
+        run: |
+          python -m py_compile software/tester/*.py software/farend/*.py
+          bash -n software/tester/install.sh
+          bash -n software/farend/farend_setup.sh
+      - name: OLED pages render without hardware
+        run: |
+          python software/tester/pi_cabletest.py --oled-demo > /dev/null
+          python software/farend/farend_status.py --oled-demo > /dev/null
+  hardware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad fonts-liberation
+      - name: Build every STL
+        run: bash hardware/case/build.sh /tmp/stl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stl
+          path: /tmp/stl/*.stl
