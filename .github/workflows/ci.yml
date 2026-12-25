@@ -17,6 +17,14 @@ jobs:
         run: |
           python software/tester/pi_cabletest.py --oled-demo > /dev/null
           python software/farend/farend_status.py --oled-demo > /dev/null
+      - name: TFT screens render without hardware
+        run: |
+          pip install pillow
+          python software/tester/tft_display.py --demo tft-screens.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tft-screens
+          path: tft-screens.png
   hardware:
     runs-on: ubuntu-latest
     steps:

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" width="1200" height="1010" xmlns:c2pa="http://c2pa.org/manifest">
-<rect width="1200" height="1010" fill="#ffffff"/>
-<text x="30" y="34" font-size="22" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >Pi Cable Tester - wiring</text>
-<text x="30" y="54" font-size="12" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >Panel A: how everything connects (tester Pi + far-end Pi).  Panel B: GPIO wiring for the button, status LEDs and OLED on the tester Pi.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1130" width="1200" height="1130" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1200" height="1130" fill="#ffffff"/>
+<text x="30" y="34" font-size="22" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >RimeLink - wiring</text>
+<text x="30" y="54" font-size="12" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >Panel A: how everything connects (tester Pi + far-end Pi).  Panel B: tester Pi GPIO.  Panel C: far-end Pi GPIO.</text>
 <text x="30" y="84" font-size="14" text-anchor="start" font-weight="bold" fill="#b36b00" font-family="Helvetica, Arial, sans-serif" >A.  SYSTEM CONNECTIONS</text>
 <rect x="290" y="95" width="360" height="385" rx="6" fill="#f4f7fb" stroke="#34495e" stroke-width="1.5" />
 <text x="470" y="120" font-size="17" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >TESTER Pi 3B</text>
@@ -19,7 +19,7 @@
 <text x="322" y="360" font-size="11.5" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >exercises all 4 pairs</text>
 <rect x="310" y="400" width="320" height="44" rx="4" fill="#ffffff" stroke="#7f8c9a" stroke-width="1.2" />
 <text x="322" y="420" font-size="13" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >GPIO header (40-pin)</text>
-<text x="322" y="437" font-size="11.5" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >button + green/red LED + OLED -&gt; panel B</text>
+<text x="322" y="437" font-size="11.5" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >2.0" TFT + START/STOP button -&gt; panel B</text>
 <text x="470" y="472" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >Power: 5 V / 2.5 A+ micro-USB</text>
 <rect x="30" y="140" width="190" height="52" rx="4" fill="#ffffff" stroke="#7f8c9a" stroke-width="1.2" />
 <text x="42" y="160" font-size="13" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >Phone / tablet</text>
@@ -46,7 +46,7 @@
 <text x="862" y="392" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- LLDP announce every 5 s</text>
 <text x="862" y="412" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Pi 4/5 (or USB gigabit adapter) = full 4-pair test</text>
 <text x="862" y="432" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Pi 3B built-in port is 10/100 only</text>
-<text x="862" y="452" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Status LED + OLED (same pins, see panel B)</text>
+<text x="862" y="452" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Status LEDs + OLED (panel C)</text>
 <text x="862" y="472" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Power: USB power bank - boot this one first</text>
 <line x1="630" y1="354" x2="750" y2="354" stroke="#e67e22" stroke-width="7" stroke-linecap="round" />
 <path d="M750 354 L750 300 L860 300" fill="none" stroke="#e67e22" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
@@ -61,175 +61,244 @@
 <text x="42" y="414" font-size="12" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >3. Plug the cable under test</text>
 <text x="42" y="433" font-size="12" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >    between the two Pis</text>
 <text x="42" y="452" font-size="12" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >4. Press the button (or tap START)</text>
-<text x="30" y="520" font-size="14" text-anchor="start" font-weight="bold" fill="#b36b00" font-family="Helvetica, Arial, sans-serif" >B.  TESTER Pi GPIO WIRING (button, green/red LED, OLED).  The far-end Pi uses the same LED + OLED wiring, no button.</text>
-<rect x="312" y="565" width="86" height="420" rx="8" fill="#2b3036" stroke="#111" stroke-width="1.5" />
-<rect x="322" y="577" width="16" height="16" fill="#e08a00" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="588" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >1</text>
-<circle cx="380" cy="585" r="8" fill="#e76f51" stroke="none" stroke-width="1.5"/>
-<text x="380" y="588" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >2</text>
-<circle cx="330" cy="605" r="8" fill="#7b5ea7" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="608" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >3</text>
-<circle cx="380" cy="605" r="8" fill="#e76f51" stroke="none" stroke-width="1.5"/>
-<text x="380" y="608" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >4</text>
-<circle cx="330" cy="625" r="8" fill="#1f6feb" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="628" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >5</text>
-<circle cx="380" cy="625" r="8" fill="#6b7480" stroke="none" stroke-width="1.5"/>
-<text x="380" y="628" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >6</text>
-<circle cx="330" cy="645" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="648" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >7</text>
-<circle cx="380" cy="645" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="648" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >8</text>
-<circle cx="330" cy="665" r="8" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="668" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >9</text>
-<circle cx="380" cy="665" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="668" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >10</text>
-<circle cx="330" cy="685" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="688" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >11</text>
-<circle cx="380" cy="685" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="688" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >12</text>
-<circle cx="330" cy="705" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="708" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >13</text>
-<circle cx="380" cy="705" r="8" fill="#6b7480" stroke="none" stroke-width="1.5"/>
-<text x="380" y="708" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >14</text>
-<circle cx="330" cy="725" r="8" fill="#2e9d4f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="728" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >15</text>
-<circle cx="380" cy="725" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="728" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >16</text>
-<circle cx="330" cy="745" r="8" fill="#f0c27b" stroke="none" stroke-width="1.5"/>
-<text x="330" y="748" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif" >17</text>
-<circle cx="380" cy="745" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="748" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >18</text>
-<circle cx="330" cy="765" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="768" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >19</text>
-<circle cx="380" cy="765" r="8" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
-<text x="380" y="768" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >20</text>
-<circle cx="330" cy="785" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="788" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >21</text>
-<circle cx="380" cy="785" r="8" fill="#d64541" stroke="#ffffff" stroke-width="1.5"/>
-<text x="380" y="788" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >22</text>
-<circle cx="330" cy="805" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="808" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >23</text>
-<circle cx="380" cy="805" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="808" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >24</text>
-<circle cx="330" cy="825" r="8" fill="#6b7480" stroke="none" stroke-width="1.5"/>
-<text x="330" y="828" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >25</text>
-<circle cx="380" cy="825" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="828" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >26</text>
-<circle cx="330" cy="845" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="848" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >27</text>
-<circle cx="380" cy="845" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="848" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >28</text>
-<circle cx="330" cy="865" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="868" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >29</text>
-<circle cx="380" cy="865" r="8" fill="#6b7480" stroke="none" stroke-width="1.5"/>
-<text x="380" y="868" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >30</text>
-<circle cx="330" cy="885" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="888" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >31</text>
-<circle cx="380" cy="885" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="888" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >32</text>
-<circle cx="330" cy="905" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="908" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >33</text>
-<circle cx="380" cy="905" r="8" fill="#6b7480" stroke="none" stroke-width="1.5"/>
-<text x="380" y="908" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >34</text>
-<circle cx="330" cy="925" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="330" y="928" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >35</text>
-<circle cx="380" cy="925" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="928" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >36</text>
-<circle cx="330" cy="945" r="8" fill="#e0a800" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="948" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif" >37</text>
-<circle cx="380" cy="945" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="948" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >38</text>
-<circle cx="330" cy="965" r="8" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="968" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >39</text>
-<circle cx="380" cy="965" r="8" fill="#d9dee4" stroke="none" stroke-width="1.5"/>
-<text x="380" y="968" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >40</text>
-<text x="405" y="589" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >&lt;- pin 1 end (SD-card side)</text>
-<text x="405" y="969" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >&lt;- pin 39 / 40 end</text>
-<line x1="330" y1="945" x2="170" y2="945" stroke="#e0a800" stroke-width="3" stroke-linecap="round" />
-<line x1="330" y1="965" x2="170" y2="965" stroke="#111111" stroke-width="3" stroke-linecap="round" />
-<rect x="130" y="931" width="40" height="48" rx="5" fill="#ffffff" stroke="#34495e" stroke-width="1.5" />
-<circle cx="150" cy="955.0" r="9" fill="#e0a800" stroke="#34495e" stroke-width="1.5"/>
-<text x="150" y="923" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >PUSH BUTTON</text>
-<text x="150" y="995" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >momentary, normally open</text>
-<text x="250" y="939" font-size="11" text-anchor="middle" font-weight="bold" fill="#8a6a00" font-family="Helvetica, Arial, sans-serif" >pin 37 = GPIO26</text>
-<text x="250" y="982" font-size="11" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >pin 39 = GND</text>
-<path d="M330 725 L300 725 L300 548 L560 548 L560 725 L580 725" fill="none" stroke="#2e9d4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-<text x="310" y="541" font-size="11" text-anchor="start" font-weight="bold" fill="#1e7a3a" font-family="Helvetica, Arial, sans-serif" >pin 15 = GPIO22  (green)</text>
-<line x1="380" y1="785" x2="580" y2="785" stroke="#d64541" stroke-width="3" stroke-linecap="round" />
-<text x="400" y="800" font-size="11" text-anchor="start" font-weight="bold" fill="#b02a26" font-family="Helvetica, Arial, sans-serif" >pin 22 = GPIO25  (red)</text>
-<path d="M380 765 L720 765" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-<text x="400" y="758" font-size="11" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >pin 20 = GND  (LED common cathode)</text>
-<rect x="580" y="717" width="44" height="16" rx="3" fill="#ffffff" stroke="#34495e" stroke-width="1.5" />
-<text x="602" y="713" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >330 ohm</text>
-<rect x="580" y="777" width="44" height="16" rx="3" fill="#ffffff" stroke="#34495e" stroke-width="1.5" />
-<text x="602" y="813" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >330 ohm</text>
-<line x1="624" y1="725" x2="655" y2="725" stroke="#34495e" stroke-width="2" stroke-linecap="round" />
-<circle cx="670" cy="725" r="15" fill="#7ee29a" stroke="#34495e" stroke-width="1.5"/>
-<text x="670" y="729.5" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >G</text>
-<line x1="685" y1="725" x2="720" y2="725" stroke="#34495e" stroke-width="2" stroke-linecap="round" />
-<line x1="624" y1="785" x2="655" y2="785" stroke="#34495e" stroke-width="2" stroke-linecap="round" />
-<circle cx="670" cy="785" r="15" fill="#f5a3a0" stroke="#34495e" stroke-width="1.5"/>
-<text x="670" y="789.5" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >R</text>
-<line x1="685" y1="785" x2="720" y2="785" stroke="#34495e" stroke-width="2" stroke-linecap="round" />
-<line x1="720" y1="725" x2="720" y2="785" stroke="#000000" stroke-width="3" stroke-linecap="round" />
-<circle cx="720" cy="765" r="4" fill="#000"/>
-<text x="670" y="689" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >Bi-colour LED</text>
-<text x="670" y="702" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >(or two LEDs)</text>
-<rect x="40" y="572" width="100" height="108" rx="4" fill="#ffffff" stroke="#34495e" stroke-width="1.5" />
-<text x="90" y="565" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >SSD1306 OLED</text>
-<text x="90" y="695" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >128x32, I2C, 0x3C</text>
-<text x="90" y="709" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif" >(same as pi_sensors)</text>
-<path d="M330 585 L306 585 A6 6 0 0 0 294 585 L140 585" fill="none" stroke="#e08a00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<text x="134" y="589" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >VCC</text>
-<text x="150" y="580" font-size="10.5" text-anchor="start" font-weight="bold" fill="#e08a00" font-family="Helvetica, Arial, sans-serif" >pin 1 = 3V3</text>
-<path d="M330 605 L306 605 A6 6 0 0 0 294 605 L140 605" fill="none" stroke="#7b5ea7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<text x="134" y="609" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >SDA</text>
-<text x="150" y="600" font-size="10.5" text-anchor="start" font-weight="bold" fill="#7b5ea7" font-family="Helvetica, Arial, sans-serif" >pin 3 = SDA (GPIO2)</text>
-<path d="M330 625 L306 625 A6 6 0 0 0 294 625 L140 625" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<text x="134" y="629" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >SCL</text>
-<text x="150" y="620" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1f6feb" font-family="Helvetica, Arial, sans-serif" >pin 5 = SCL (GPIO3)</text>
-<path d="M330 665 L306 665 A6 6 0 0 0 294 665 L140 665" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<text x="134" y="669" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >GND</text>
-<text x="150" y="660" font-size="10.5" text-anchor="start" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif" >pin 9 = GND</text>
-<circle cx="330" cy="725" r="8" fill="#2e9d4f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="728" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >15</text>
-<circle cx="380" cy="785" r="8" fill="#d64541" stroke="#ffffff" stroke-width="1.5"/>
-<text x="380" y="788" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >22</text>
-<circle cx="330" cy="945" r="8" fill="#e0a800" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="948" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif" >37</text>
-<circle cx="330" cy="965" r="8" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="968" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >39</text>
-<circle cx="380" cy="765" r="8" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
-<text x="380" y="768" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >20</text>
-<rect x="322" y="577" width="16" height="16" fill="#e08a00" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="588" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >1</text>
-<circle cx="330" cy="605" r="8" fill="#7b5ea7" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="608" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >3</text>
-<circle cx="330" cy="625" r="8" fill="#1f6feb" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="628" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >5</text>
-<circle cx="330" cy="665" r="8" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
-<text x="330" y="668" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" >9</text>
-<text x="790" y="585" font-size="13" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >Parts</text>
-<text x="790" y="604" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >1x momentary push button (normally open)</text>
-<text x="790" y="621" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >1x green/red LED, common-cathode (or 2 single LEDs,</text>
-<text x="790" y="638" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >    cathodes tied together)</text>
-<text x="790" y="655" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >2x 330 ohm resistors (220-470 ohm is fine)</text>
-<text x="790" y="672" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >1x SSD1306 128x32 I2C OLED (as in pi_sensors)</text>
-<text x="790" y="700" font-size="13" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >Notes</text>
-<text x="790" y="719" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Button needs no resistor: the software turns on the</text>
-<text x="790" y="735" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  internal pull-up; pressing it connects GPIO26 to GND.</text>
-<text x="790" y="751" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Resistor goes between each GPIO pin and its LED anode.</text>
-<text x="790" y="767" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Any GND pin works for the cathode (6, 9, 14, 20, 25,</text>
-<text x="790" y="783" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  30, 34, 39).</text>
-<text x="790" y="799" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Common-anode bi-colour LEDs need an active-low change</text>
-<text x="790" y="815" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  in the code - they will not work as drawn.</text>
-<text x="790" y="831" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Pins are BCM numbers in the software: green 22,</text>
-<text x="790" y="847" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  red 25, button 26. Colours swapped? Use</text>
-<text x="790" y="863" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  --green-gpio / --red-gpio, check with --led-test.</text>
-<text x="790" y="879" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Pin colours: dark grey = GND, orange = 3V3,</text>
-<text x="790" y="895" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  red-orange = 5V.</text>
-<text x="790" y="911" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- Far-end Pi: LED 15/22/20 + OLED 1/3/5/9.</text>
-<text x="790" y="927" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  Green only? Skip red: run with --red-gpio -1.</text>
-<text x="790" y="943" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >- OLED: enable I2C once (raspi-config), then check</text>
-<text x="790" y="959" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif" >  with  i2cdetect -y 1  (look for 3c).</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplZWM2MDhiOC0zZDI3LTRkMzItYmFjMC0zOTkyZTZkYjVlZmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAsB29QPoATdrgWTxHGQC3oAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0MWI2MWMwNC0zMzhmLTQ1ZDQtOTJmYy0wYWUwY2U4OTU5OWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoAX/IGTUlSKhJeNMQxcHmHwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggdCCWtXT6s9RkC/cF1WBDwtnpAmLzkghjtLqlUW9b7VmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPpALyvrVRg8Z4b8v2d/MB8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFs6VDCA7lEWduuesnrUHcDHe+Wz1P5cljplOfQW0qz3ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GX13Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVlYzYwOGI4LTNkMjctNGQzMi1iYWMwLTM5OTJlNmRiNWVmYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEwYmNjN2Q4LTk1NGItNDU3NC05MzQ3LWViYzhkYTczYmM5ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB0IJa1dPqz1GQL9wXVYEPC2ekCYvOSCGO0uqVRb1vtWaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUHdfOebspBhfNqwQ6bYUZ8dOMBwiK40GTsu1BdLbJe2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg8J1XMcoTWBZ2KjihYxjgvTDddSkEkvFyx39tuqKH9jR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNJQiJPnXVJQi+QchKfawI2K03bI3mZCrsVfFshosouNYqNVPeH4i/JOBtCc94IWgFEd6QBcZWYKklMuBk2wWVE=</c2pa:manifest></metadata></svg>
+<line x1="30" y1="510" x2="1170" y2="510" stroke="#d5dae0"/>
+<text x="30" y="534" font-size="14" text-anchor="start" font-weight="bold" fill="#b36b00" font-family="Helvetica, Arial, sans-serif">B.  TESTER Pi: 2.0&quot; ST7789 TFT (GMT020-02-6P) + BUTTON</text>
+<rect x="40" y="565" width="64" height="275" rx="5" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="72" y="558" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">TFT (6-pin)</text>
+<line x1="250" y1="590" x2="104" y2="590" stroke="#c77700" stroke-width="3" stroke-linecap="round"/>
+<text x="112" y="585" font-size="10.5" text-anchor="start" font-weight="bold" fill="#c77700" font-family="Helvetica, Arial, sans-serif">pin 1 = 3V3</text>
+<text x="98" y="594" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">VCC</text>
+<line x1="250" y1="700" x2="104" y2="700" stroke="#a05a00" stroke-width="3" stroke-linecap="round"/>
+<text x="112" y="695" font-size="10.5" text-anchor="start" font-weight="bold" fill="#a05a00" font-family="Helvetica, Arial, sans-serif">pin 11 = GPIO17</text>
+<text x="98" y="704" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">RST</text>
+<line x1="250" y1="788" x2="104" y2="788" stroke="#1e7a3a" stroke-width="3" stroke-linecap="round"/>
+<text x="112" y="783" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1e7a3a" font-family="Helvetica, Arial, sans-serif">pin 19 = GPIO10</text>
+<text x="98" y="792" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">SDA</text>
+<line x1="250" y1="832" x2="104" y2="832" stroke="#1f6feb" stroke-width="3" stroke-linecap="round"/>
+<text x="112" y="827" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1f6feb" font-family="Helvetica, Arial, sans-serif">pin 23 = GPIO11</text>
+<text x="98" y="836" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">SCL</text>
+<rect x="450" y="612" width="78" height="235" rx="5" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="489" y="605" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">TFT (6-pin)</text>
+<line x1="300" y1="634" x2="450" y2="634" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<text x="326" y="629" font-size="10.5" text-anchor="start" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">pin 6 = GND</text>
+<text x="457" y="638" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">GND</text>
+<line x1="300" y1="810" x2="450" y2="810" stroke="#7b3fb5" stroke-width="3" stroke-linecap="round"/>
+<text x="326" y="805" font-size="10.5" text-anchor="start" font-weight="bold" fill="#7b3fb5" font-family="Helvetica, Arial, sans-serif">pin 22 = GPIO25</text>
+<text x="457" y="814" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">DC</text>
+<text x="489" y="730" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">same module,</text>
+<text x="489" y="743" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">drawn twice</text>
+<rect x="450" y="928" width="50" height="50" rx="5" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<circle cx="475" cy="953.0" r="9" fill="#e0a800" stroke="#34495e" stroke-width="1.5"/>
+<line x1="300" y1="942" x2="450" y2="942" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<text x="326" y="937" font-size="10.5" text-anchor="start" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">pin 34 = GND</text>
+<line x1="300" y1="964" x2="450" y2="964" stroke="#8a6a00" stroke-width="3" stroke-linecap="round"/>
+<text x="326" y="959" font-size="10.5" text-anchor="start" font-weight="bold" fill="#8a6a00" font-family="Helvetica, Arial, sans-serif">pin 36 = GPIO16</text>
+<text x="475" y="994" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">START/STOP</text>
+<text x="475" y="1008" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">normally open</text>
+<rect x="232" y="570" width="86" height="458" rx="8" fill="#2b3036" stroke="#111" stroke-width="1.5"/>
+<circle cx="250" cy="590" r="8.5" fill="#c77700" stroke="#ffffff" stroke-width="1.5"/>
+<text x="250" y="593" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">1</text>
+<circle cx="300" cy="590" r="8.5" fill="#e76f51"/>
+<text x="300" y="593" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">2</text>
+<circle cx="250" cy="612" r="8.5" fill="#d5dae0"/>
+<text x="250" y="615" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">3</text>
+<circle cx="300" cy="612" r="8.5" fill="#e76f51"/>
+<text x="300" y="615" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">4</text>
+<circle cx="250" cy="634" r="8.5" fill="#d5dae0"/>
+<text x="250" y="637" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">5</text>
+<circle cx="300" cy="634" r="8.5" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+<text x="300" y="637" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">6</text>
+<circle cx="250" cy="656" r="8.5" fill="#d5dae0"/>
+<text x="250" y="659" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">7</text>
+<circle cx="300" cy="656" r="8.5" fill="#d5dae0"/>
+<text x="300" y="659" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">8</text>
+<circle cx="250" cy="678" r="8.5" fill="#6b7480"/>
+<text x="250" y="681" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">9</text>
+<circle cx="300" cy="678" r="8.5" fill="#d5dae0"/>
+<text x="300" y="681" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">10</text>
+<circle cx="250" cy="700" r="8.5" fill="#a05a00" stroke="#ffffff" stroke-width="1.5"/>
+<text x="250" y="703" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">11</text>
+<circle cx="300" cy="700" r="8.5" fill="#d5dae0"/>
+<text x="300" y="703" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">12</text>
+<circle cx="250" cy="722" r="8.5" fill="#d5dae0"/>
+<text x="250" y="725" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">13</text>
+<circle cx="300" cy="722" r="8.5" fill="#6b7480"/>
+<text x="300" y="725" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">14</text>
+<circle cx="250" cy="744" r="8.5" fill="#d5dae0"/>
+<text x="250" y="747" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">15</text>
+<circle cx="300" cy="744" r="8.5" fill="#d5dae0"/>
+<text x="300" y="747" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">16</text>
+<circle cx="250" cy="766" r="8.5" fill="#f2b866"/>
+<text x="250" y="769" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">17</text>
+<circle cx="300" cy="766" r="8.5" fill="#d5dae0"/>
+<text x="300" y="769" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">18</text>
+<circle cx="250" cy="788" r="8.5" fill="#1e7a3a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="250" y="791" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">19</text>
+<circle cx="300" cy="788" r="8.5" fill="#6b7480"/>
+<text x="300" y="791" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">20</text>
+<circle cx="250" cy="810" r="8.5" fill="#d5dae0"/>
+<text x="250" y="813" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">21</text>
+<circle cx="300" cy="810" r="8.5" fill="#7b3fb5" stroke="#ffffff" stroke-width="1.5"/>
+<text x="300" y="813" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">22</text>
+<circle cx="250" cy="832" r="8.5" fill="#1f6feb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="250" y="835" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">23</text>
+<circle cx="300" cy="832" r="8.5" fill="#d5dae0"/>
+<text x="300" y="835" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">24</text>
+<circle cx="250" cy="854" r="8.5" fill="#6b7480"/>
+<text x="250" y="857" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">25</text>
+<circle cx="300" cy="854" r="8.5" fill="#d5dae0"/>
+<text x="300" y="857" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">26</text>
+<circle cx="250" cy="876" r="8.5" fill="#d5dae0"/>
+<text x="250" y="879" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">27</text>
+<circle cx="300" cy="876" r="8.5" fill="#d5dae0"/>
+<text x="300" y="879" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">28</text>
+<circle cx="250" cy="898" r="8.5" fill="#d5dae0"/>
+<text x="250" y="901" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">29</text>
+<circle cx="300" cy="898" r="8.5" fill="#6b7480"/>
+<text x="300" y="901" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">30</text>
+<circle cx="250" cy="920" r="8.5" fill="#d5dae0"/>
+<text x="250" y="923" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">31</text>
+<circle cx="300" cy="920" r="8.5" fill="#d5dae0"/>
+<text x="300" y="923" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">32</text>
+<circle cx="250" cy="942" r="8.5" fill="#d5dae0"/>
+<text x="250" y="945" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">33</text>
+<circle cx="300" cy="942" r="8.5" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+<text x="300" y="945" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">34</text>
+<circle cx="250" cy="964" r="8.5" fill="#d5dae0"/>
+<text x="250" y="967" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">35</text>
+<circle cx="300" cy="964" r="8.5" fill="#8a6a00" stroke="#ffffff" stroke-width="1.5"/>
+<text x="300" y="967" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">36</text>
+<circle cx="250" cy="986" r="8.5" fill="#d5dae0"/>
+<text x="250" y="989" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">37</text>
+<circle cx="300" cy="986" r="8.5" fill="#d5dae0"/>
+<text x="300" y="989" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">38</text>
+<circle cx="250" cy="1008" r="8.5" fill="#6b7480"/>
+<text x="250" y="1011" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">39</text>
+<circle cx="300" cy="1008" r="8.5" fill="#d5dae0"/>
+<text x="300" y="1011" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">40</text>
+<text x="620" y="534" font-size="14" text-anchor="start" font-weight="bold" fill="#b36b00" font-family="Helvetica, Arial, sans-serif">C.  FAR-END Pi: STATUS LEDs + SSD1306 OLED</text>
+<rect x="620" y="565" width="64" height="130" rx="5" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="652" y="558" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">OLED 0x3C</text>
+<line x1="820" y1="590" x2="684" y2="590" stroke="#c77700" stroke-width="3" stroke-linecap="round"/>
+<text x="692" y="585" font-size="10.5" text-anchor="start" font-weight="bold" fill="#c77700" font-family="Helvetica, Arial, sans-serif">pin 1 = 3V3</text>
+<text x="678" y="594" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">VCC</text>
+<line x1="820" y1="612" x2="684" y2="612" stroke="#7b3fb5" stroke-width="3" stroke-linecap="round"/>
+<text x="692" y="607" font-size="10.5" text-anchor="start" font-weight="bold" fill="#7b3fb5" font-family="Helvetica, Arial, sans-serif">pin 3 = GPIO2</text>
+<text x="678" y="616" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">SDA</text>
+<line x1="820" y1="634" x2="684" y2="634" stroke="#1f6feb" stroke-width="3" stroke-linecap="round"/>
+<text x="692" y="629" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1f6feb" font-family="Helvetica, Arial, sans-serif">pin 5 = GPIO3</text>
+<text x="678" y="638" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">SCL</text>
+<line x1="820" y1="678" x2="684" y2="678" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<text x="692" y="673" font-size="10.5" text-anchor="start" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">pin 9 = GND</text>
+<text x="678" y="682" font-size="10.5" text-anchor="end" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">GND</text>
+<line x1="870" y1="744" x2="1010" y2="744" stroke="#c0322d" stroke-width="3" stroke-linecap="round"/>
+<text x="896" y="739" font-size="10.5" text-anchor="start" font-weight="bold" fill="#c0322d" font-family="Helvetica, Arial, sans-serif">pin 16 = GPIO23</text>
+<rect x="1010" y="737" width="42" height="14" rx="3" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<line x1="1052" y1="744" x2="1080" y2="744" stroke="#34495e" stroke-width="3" stroke-linecap="round"/>
+<line x1="1080" y1="744" x2="1125" y2="744" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1085" cy="744" r="9.5" fill="#f5a3a0" stroke="#34495e" stroke-width="1.5"/>
+<text x="1085" y="748" font-size="11" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">R</text>
+<line x1="870" y1="766" x2="1010" y2="766" stroke="#1e7a3a" stroke-width="3" stroke-linecap="round"/>
+<text x="896" y="761" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1e7a3a" font-family="Helvetica, Arial, sans-serif">pin 18 = GPIO24</text>
+<rect x="1010" y="759" width="42" height="14" rx="3" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<line x1="1052" y1="766" x2="1080" y2="766" stroke="#34495e" stroke-width="3" stroke-linecap="round"/>
+<line x1="1080" y1="766" x2="1125" y2="766" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1085" cy="766" r="9.5" fill="#7ee29a" stroke="#34495e" stroke-width="1.5"/>
+<text x="1085" y="770" font-size="11" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">G</text>
+<line x1="1125" y1="744" x2="1125" y2="788" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<line x1="870" y1="788" x2="1125" y2="788" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+<text x="896" y="783" font-size="10.5" text-anchor="start" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">pin 20 = GND (or any)</text>
+<text x="1031" y="731" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">330 ohm each</text>
+<rect x="802" y="570" width="86" height="458" rx="8" fill="#2b3036" stroke="#111" stroke-width="1.5"/>
+<circle cx="820" cy="590" r="8.5" fill="#c77700" stroke="#ffffff" stroke-width="1.5"/>
+<text x="820" y="593" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">1</text>
+<circle cx="870" cy="590" r="8.5" fill="#e76f51"/>
+<text x="870" y="593" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">2</text>
+<circle cx="820" cy="612" r="8.5" fill="#7b3fb5" stroke="#ffffff" stroke-width="1.5"/>
+<text x="820" y="615" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">3</text>
+<circle cx="870" cy="612" r="8.5" fill="#e76f51"/>
+<text x="870" y="615" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">4</text>
+<circle cx="820" cy="634" r="8.5" fill="#1f6feb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="820" y="637" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">5</text>
+<circle cx="870" cy="634" r="8.5" fill="#6b7480"/>
+<text x="870" y="637" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">6</text>
+<circle cx="820" cy="656" r="8.5" fill="#d5dae0"/>
+<text x="820" y="659" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">7</text>
+<circle cx="870" cy="656" r="8.5" fill="#d5dae0"/>
+<text x="870" y="659" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">8</text>
+<circle cx="820" cy="678" r="8.5" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+<text x="820" y="681" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">9</text>
+<circle cx="870" cy="678" r="8.5" fill="#d5dae0"/>
+<text x="870" y="681" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">10</text>
+<circle cx="820" cy="700" r="8.5" fill="#d5dae0"/>
+<text x="820" y="703" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">11</text>
+<circle cx="870" cy="700" r="8.5" fill="#d5dae0"/>
+<text x="870" y="703" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">12</text>
+<circle cx="820" cy="722" r="8.5" fill="#d5dae0"/>
+<text x="820" y="725" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">13</text>
+<circle cx="870" cy="722" r="8.5" fill="#6b7480"/>
+<text x="870" y="725" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">14</text>
+<circle cx="820" cy="744" r="8.5" fill="#d5dae0"/>
+<text x="820" y="747" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">15</text>
+<circle cx="870" cy="744" r="8.5" fill="#c0322d" stroke="#ffffff" stroke-width="1.5"/>
+<text x="870" y="747" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">16</text>
+<circle cx="820" cy="766" r="8.5" fill="#f2b866"/>
+<text x="820" y="769" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">17</text>
+<circle cx="870" cy="766" r="8.5" fill="#1e7a3a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="870" y="769" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">18</text>
+<circle cx="820" cy="788" r="8.5" fill="#d5dae0"/>
+<text x="820" y="791" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">19</text>
+<circle cx="870" cy="788" r="8.5" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+<text x="870" y="791" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">20</text>
+<circle cx="820" cy="810" r="8.5" fill="#d5dae0"/>
+<text x="820" y="813" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">21</text>
+<circle cx="870" cy="810" r="8.5" fill="#d5dae0"/>
+<text x="870" y="813" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">22</text>
+<circle cx="820" cy="832" r="8.5" fill="#d5dae0"/>
+<text x="820" y="835" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">23</text>
+<circle cx="870" cy="832" r="8.5" fill="#d5dae0"/>
+<text x="870" y="835" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">24</text>
+<circle cx="820" cy="854" r="8.5" fill="#6b7480"/>
+<text x="820" y="857" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">25</text>
+<circle cx="870" cy="854" r="8.5" fill="#d5dae0"/>
+<text x="870" y="857" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">26</text>
+<circle cx="820" cy="876" r="8.5" fill="#d5dae0"/>
+<text x="820" y="879" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">27</text>
+<circle cx="870" cy="876" r="8.5" fill="#d5dae0"/>
+<text x="870" y="879" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">28</text>
+<circle cx="820" cy="898" r="8.5" fill="#d5dae0"/>
+<text x="820" y="901" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">29</text>
+<circle cx="870" cy="898" r="8.5" fill="#6b7480"/>
+<text x="870" y="901" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">30</text>
+<circle cx="820" cy="920" r="8.5" fill="#d5dae0"/>
+<text x="820" y="923" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">31</text>
+<circle cx="870" cy="920" r="8.5" fill="#d5dae0"/>
+<text x="870" y="923" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">32</text>
+<circle cx="820" cy="942" r="8.5" fill="#d5dae0"/>
+<text x="820" y="945" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">33</text>
+<circle cx="870" cy="942" r="8.5" fill="#6b7480"/>
+<text x="870" y="945" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">34</text>
+<circle cx="820" cy="964" r="8.5" fill="#d5dae0"/>
+<text x="820" y="967" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">35</text>
+<circle cx="870" cy="964" r="8.5" fill="#d5dae0"/>
+<text x="870" y="967" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">36</text>
+<circle cx="820" cy="986" r="8.5" fill="#d5dae0"/>
+<text x="820" y="989" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">37</text>
+<circle cx="870" cy="986" r="8.5" fill="#d5dae0"/>
+<text x="870" y="989" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">38</text>
+<circle cx="820" cy="1008" r="8.5" fill="#6b7480"/>
+<text x="820" y="1011" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="Helvetica, Arial, sans-serif">39</text>
+<circle cx="870" cy="1008" r="8.5" fill="#d5dae0"/>
+<text x="870" y="1011" font-size="8.5" text-anchor="middle" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">40</text>
+<text x="900" y="964" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">pins 35 + 39: IPERF3 ON/OFF button</text>
+<text x="900" y="980" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">(wired in the case design; no function yet)</text>
+<text x="900" y="594" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6773" font-family="Helvetica, Arial, sans-serif">&lt;- pin 1 end (SD-card side), both headers</text>
+<text x="30" y="1062" font-size="13" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">Notes</text>
+<text x="30" y="1080" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">- TFT is 3.3 V ONLY. Never connect its VCC to a 5 V pin (2 or 4).</text>
+<text x="30" y="1098" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">- TFT SCL / SDA are SPI clock and data here, not I2C. CS is tied low on the module.</text>
+<text x="30" y="1116" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">- Button needs no resistor: the software turns on the internal pull-up.</text>
+<text x="620" y="1062" font-size="13" text-anchor="start" font-weight="bold" fill="#1b2430" font-family="Helvetica, Arial, sans-serif"></text>
+<text x="620" y="1080" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">- LEDs: a resistor (220-470 ohm) between each GPIO pin and its LED anode.</text>
+<text x="620" y="1098" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">- Common-anode bi-colour LEDs will not work as drawn.</text>
+<text x="620" y="1116" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b2430" font-family="Helvetica, Arial, sans-serif">- Pin colours: grey = GND, light orange = 3V3, red-orange = 5V.</text>
+</svg>

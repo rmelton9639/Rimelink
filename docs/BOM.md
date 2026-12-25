@@ -25,7 +25,7 @@ Generic parts; no part numbers are endorsed. Measure the real parts and update t
 
 | Part | Qty | Notes |
 |---|---|---|
-| 2.0" ST7789 SPI TFT module | 1 | `tft_pcb`, `tft_win` |
+| 2.0" ST7789 SPI TFT module (GMT020-02-6P, 3.3 V) | 1 | `tft_pcb`, `tft_win` |
 | 12 mm panel-mount push buttons | 2 | START/STOP and POWER; `btn_d` |
 
 ## Far end only

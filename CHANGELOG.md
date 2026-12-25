@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 - TFT display and current pin defaults
+
+Tester
+- New `tft_display.py`: 2.0" ST7789 TFT (240x320, SPI) with verdict, link, pairs, live measurements and findings. Works over SPI, or through the kernel framebuffer if an overlay already owns the panel. `--test` shows a color test card
+- **Changed default:** the display is now the TFT. Use `--display oled` (or `install.sh --oled`) for the SSD1306. `--no-oled` is replaced by `--display none`
+- **Changed default:** start/stop button is GPIO16 (physical pin 36, GND pin 34); was GPIO26 (pin 37)
+- **Changed default:** no status LEDs; the TFT replaces them. The old red LED pin (GPIO25) is now the TFT's DC line
+- The server refuses to start if two functions share a GPIO pin
+- `install.sh` passes anything after `--` to the server
+
+Far end
+- **Changed default:** red LED is GPIO23 (pin 16) and green LED is GPIO24 (pin 18); were GPIO25 (pin 22) and GPIO22 (pin 15)
+
+Docs
+- Wiring diagram redrawn, with a panel for each Pi
+
+To keep the earlier wiring: tester `--display oled --button-gpio 26 --green-gpio 22 --red-gpio 25`, far end `--green-gpio 22 --red-gpio 25`.
+
 ## 0.1.0 - initial repository
 
 Tester (`software/tester/`)

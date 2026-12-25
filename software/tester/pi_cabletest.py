@@ -14,6 +14,7 @@ Shells out to: ethtool, ip, ping (required); iperf3, tcpdump (optional).
     sudo python3 pi_cabletest.py --iperf 192.168.1.50 # throughput both directions
     sudo python3 pi_cabletest.py --lldp 35            # identify switch/port via LLDP/CDP
     sudo python3 pi_cabletest.py --json > result.json
+    sudo python3 pi_cabletest.py --tft                # also show progress/results on the 2.0" ST7789 TFT
     sudo python3 pi_cabletest.py --oled               # also show progress/results on the SSD1306 OLED
     python3 pi_cabletest.py --oled-demo               # print the OLED pages for a sample bad-cable run
 
@@ -898,11 +899,12 @@ def main():
     ap.add_argument("--no-cable-test", action="store_true", help="skip ethtool --cable-test (it bounces the link)")
     ap.add_argument("--json", action="store_true", help="JSON output")
     ap.add_argument("--no-color", action="store_true")
+    ap.add_argument("--tft", action="store_true", help="show progress and results on the ST7789 TFT (default pins)")
     ap.add_argument("--oled", action="store_true", help="show progress and results on the SSD1306 OLED")
     ap.add_argument("--oled-addr", default="0x3C", help="OLED I2C address (default 0x3C)")
     ap.add_argument("--oled-port", type=int, default=1, help="I2C bus number (default 1)")
-    ap.add_argument("--oled-hold", type=int, default=30, metavar="SEC",
-                    help="keep the result on the OLED this long after the run (default 30, Ctrl-C to stop)")
+    ap.add_argument("--hold", "--oled-hold", dest="hold", type=int, default=30, metavar="SEC",
+                    help="keep the result on the display this long after the run (default 30, Ctrl-C to stop)")
     ap.add_argument("--oled-dry-run", action="store_true", help="print the OLED pages to stderr instead of driving I2C")
     ap.add_argument("--oled-demo", action="store_true", help="print every OLED page for a sample bad-cable run and exit")
     args = ap.parse_args()
@@ -920,11 +922,15 @@ def main():
 
     live = new_live()
     st = {"status": "idle", "progress": 0.0, "verdict": None}
-    oled = None
+    displays = []
+    if args.tft:
+        from tft_display import TftThread
+        displays.append(TftThread(cli_snapshot_factory(iface, r, live, st)))
     if args.oled or args.oled_dry_run:
-        oled = OledThread(cli_snapshot_factory(iface, r, live, st), address=int(args.oled_addr, 0),
-                          port=args.oled_port, dry_run=args.oled_dry_run)
-        oled.start()
+        displays.append(OledThread(cli_snapshot_factory(iface, r, live, st), address=int(args.oled_addr, 0),
+                          port=args.oled_port, dry_run=args.oled_dry_run))
+    for disp in displays:
+        disp.start()
 
     st["status"] = "running"
     finished = True
@@ -944,13 +950,14 @@ def main():
         c, rs = (COL[verdict], "\033[0m") if r.color else ("", "")
         print(f"\nVERDICT: {c}{verdict}{rs}")
 
-    if oled:
+    if displays:
         try:
-            time.sleep(max(0, args.oled_hold))          # leave the result on the display
+            time.sleep(max(0, args.hold))          # leave the result on the display
         except KeyboardInterrupt:
             pass
-        oled.stop()
-        oled.join(3)
+        for disp in displays:
+            disp.stop()
+            disp.join(3)
     return worst
 
 

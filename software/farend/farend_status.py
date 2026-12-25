@@ -6,8 +6,9 @@ One self-contained program, run as a systemd service by farend_setup.sh. It show
 end knows: link state, live and past iperf3 tests (read from the iperf3 server's own output),
 and LLDP (the neighbor lldpd hears plus its frame counters).
 
-LED (green via 330 ohm on physical pin 15 = BCM22, red via 330 ohm on pin 22 = BCM25,
-common cathode to GND pin 20 - same as the tester Pi; no button needed)
+LED (red via 330 ohm on physical pin 16 = BCM23, green via 330 ohm on pin 18 = BCM24,
+cathodes to any GND pin, e.g. 14 or 20)
+  Earlier wiring (green pin 15, red pin 22): --green-gpio 22 --red-gpio 25
     red solid         booted, but iperf3 is NOT listening yet (or has stopped)
     green solid       iperf3 listening, link up  -> ready for a test
     green slow blink  iperf3 listening, but no Ethernet cable connected
@@ -783,8 +784,8 @@ def main():
     ap.add_argument("--iperf-log", metavar="PATH", help="read iperf3 server output from this file instead of the journal")
     ap.add_argument("--no-iperf-watch", action="store_true", help="don't parse iperf3 output (LED/ss state only)")
     ap.add_argument("--no-lldp", action="store_true", help="don't query lldpd")
-    ap.add_argument("--green-gpio", type=int, default=22, help="BCM pin (default 22 = physical 15)")
-    ap.add_argument("--red-gpio", type=int, default=25, help="BCM pin (default 25 = physical 22); -1 = none")
+    ap.add_argument("--green-gpio", type=int, default=24, help="BCM pin (default 24 = physical 18)")
+    ap.add_argument("--red-gpio", type=int, default=23, help="BCM pin (default 23 = physical 16); -1 = none")
     ap.add_argument("--no-led", action="store_true", help="don't drive the LEDs")
     ap.add_argument("--no-oled", action="store_true", help="don't drive the OLED")
     ap.add_argument("--oled-addr", default="0x3C", help="OLED I2C address (default 0x3C)")

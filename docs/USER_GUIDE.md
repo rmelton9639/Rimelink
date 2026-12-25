@@ -2,7 +2,7 @@
 
 > This is the full guide. For the project overview see the [top-level README](../README.md). In the repo the tester software is in `software/tester/`, the far-end software in `software/farend/`, and the case in `hardware/case/`. Copy each software folder to its Pi and keep the files in each folder together.
 
-A software-only Ethernet cable and link health tester for the Raspberry Pi, with a hardware start/stop button, green/red status LEDs, an HDMI display and a web dashboard you can run from a phone or tablet. A second "far-end" Pi lets you test a cable in the field with no router or switch.
+A software-only Ethernet cable and link health tester for the Raspberry Pi, with a hardware start/stop button, a 2.0" color TFT, an HDMI display and a web dashboard you can run from a phone or tablet. A second "far-end" Pi lets you test a cable in the field with no router or switch.
 
 ![Wiring diagram](wiring.svg)
 
@@ -11,13 +11,14 @@ A software-only Ethernet cable and link health tester for the Raspberry Pi, with
 | File | Runs on | Purpose |
 |---|---|---|
 | `pi_cabletest.py` | tester Pi | Test engine, OLED pages and command-line front end |
-| `cabletester_server.py` | tester Pi | Web dashboard, GPIO button and LEDs (imports `pi_cabletest.py`) |
+| `cabletester_server.py` | tester Pi | Web dashboard, GPIO button and display (imports the other two) |
+| `tft_display.py` | tester Pi | 2.0" ST7789 TFT: screens, driver and test card |
 | `install.sh` | tester Pi | Installs dependencies, the systemd service, HDMI kiosk, optional Wi-Fi hotspot |
 | `farend_setup.sh` | far-end Pi | Makes the second Pi an iperf3 server and LLDP announcer; direct mode (also DHCP server) or switch mode |
 | `farend_status.py` | far-end Pi | Status LED + OLED service: link, live and past iperf3 tests, LLDP neighbor and counters, errors |
 | `wiring.svg` | - | Wiring diagram for both Pis |
 
-The tester files (`pi_cabletest.py`, `cabletester_server.py`, `install.sh`) live in `software/tester/` and go in one folder on the tester Pi. The far-end files (`farend_setup.sh`, `farend_status.py`) live in `software/farend/` and stay together on the far-end Pi.
+The tester files (`pi_cabletest.py`, `cabletester_server.py`, `tft_display.py`, `install.sh`) live in `software/tester/` and go in one folder on the tester Pi. The far-end files (`farend_setup.sh`, `farend_status.py`) live in `software/farend/` and stay together on the far-end Pi.
 
 ## Hardware
 
@@ -25,39 +26,68 @@ The tester files (`pi_cabletest.py`, `cabletester_server.py`, `install.sh`) live
 - USB gigabit Ethernet adapter. This is the **test port**, and it exercises all four pairs.
 - Built-in Ethernet (10/100). Free for management and SSH.
 - Built-in Wi-Fi. Becomes the hotspot your phone or tablet joins.
-- HDMI monitor (optional), 1 momentary push button, 1 green/red LED (common cathode, or two single LEDs), 2 x 330 ohm resistors.
-- SSD1306 128x32 I2C OLED, the same module and address (0x3C) as `pi_sensors.py`.
+- HDMI monitor (optional) and 1 momentary push button.
+- 2.0" ST7789 240x320 SPI TFT (GMT020-02-6P). An SSD1306 128x32 I2C OLED works instead.
 
 **Far-end Pi (optional, for field testing)**
 - Any Pi with Ethernet and a USB power bank.
-- Optional status LED wired like the tester's: green via 330 ohm on pin 15, red via 330 ohm on pin 22, common cathode to pin 20 (GND). No button needed. A green-only LED also works: just leave red off.
-- Optional SSD1306 128x32 I2C OLED, wired like the tester's: pin 1 (3V3), pin 3 (SDA), pin 5 (SCL), pin 9 (GND).
+- Optional status LEDs, red on pin 16 and green on pin 18, each through 330 ohm. A green-only LED also works: just leave red off.
+- Optional SSD1306 128x32 I2C OLED (0x3C).
 - A Pi 4/5 (or a USB gigabit adapter on the far-end Pi) is needed for a full four-pair test. A Pi 3B's built-in port is 10/100 only, so the link negotiates 100M and pairs 4-5 and 7-8 are not exercised.
 
 ## Wiring (tester Pi)
 
-Full drawing in `wiring.svg`. Pin numbers are physical header pins; the software uses BCM numbers.
+Full drawing in `wiring.svg` (panel B). Pin numbers are physical header pins; the software uses BCM numbers.
 
 | Part | Physical pin | BCM | Notes |
 |---|---|---|---|
-| Push button | 37 and 39 | GPIO26 and GND | Button between the two pins. No resistor needed. |
-| Green LED | 15 | GPIO22 | Through a 330 ohm resistor to the LED anode |
-| Red LED | 22 | GPIO25 | Through a 330 ohm resistor to the LED anode |
-| LED common cathode | 20 (or any GND) | GND | Both LEDs' cathodes tied together |
-| OLED VCC | 1 | 3V3 | |
-| OLED SDA | 3 | GPIO2 (SDA) | I2C bus 1 |
-| OLED SCL | 5 | GPIO3 (SCL) | I2C bus 1 |
-| OLED GND | 9 (or any GND) | GND | |
+| Start/stop button | 36 and 34 | GPIO16 and GND | Button between the two pins. No resistor needed. |
+| TFT VCC | 1 | 3V3 | **3.3 V only.** Never connect it to a 5 V pin. |
+| TFT GND | 6 | GND | |
+| TFT SCL | 23 | GPIO11 (SCLK) | SPI clock, despite the I2C-style name |
+| TFT SDA | 19 | GPIO10 (MOSI) | SPI data |
+| TFT RST | 11 | GPIO17 | |
+| TFT DC | 22 | GPIO25 | |
 
-Pin 1 is the end of the header nearest the SD card slot; check the board's pin-1 marking before wiring. Common-anode bi-colour LEDs will not work as drawn (they need an active-low change in the code). If the colours are swapped or the pins differ from the defaults, use `--green-gpio`, `--red-gpio` and `--button-gpio`.
+This is for the 6-pin GMT020-02-6P, which has CS tied low on the board. On an 8-pin module, also wire CS to pin 24 (GPIO8) and BL to 3V3. Pin 1 is the end of the header nearest the SD card slot; check the board's pin-1 marking before wiring.
 
 **Check the wiring** (stop the service first, because both use the pins):
 ```bash
 sudo systemctl stop cabletester
-sudo python3 cabletester_server.py --led-test
+sudo python3 tft_display.py --test            # color test card, Ctrl-C to finish
+sudo python3 cabletester_server.py --led-test # reports button presses
 sudo systemctl start cabletester
 ```
-It lights each LED, says which pin it's driving, and reports button presses.
+
+If the test card is wrong, add the matching option, then make it permanent by re-running the installer with it, for example `sudo bash install.sh -- --tft-flip`:
+
+| The test card shows | Option |
+|---|---|
+| Nothing, or garbage | Check the wiring, then `--tft-spi-mode 0`, then `--tft-mhz 8` |
+| White where it should be black | `--tft-no-invert` |
+| Red and blue swapped | `--tft-bgr` |
+| Upside down | `--tft-flip` |
+
+### Earlier build: OLED and LEDs instead of the TFT
+
+Install with:
+```bash
+sudo bash install.sh --oled -- --button-gpio 26 --green-gpio 22 --red-gpio 25
+```
+Button on pins 37 and 39, green LED on pin 15 and red on pin 22 (each through 330 ohm, common cathode to pin 20), OLED VCC pin 1, SDA pin 3, SCL pin 5, GND pin 9. Do not fit the red LED on pin 22 together with the TFT: that pin is the TFT's DC line. The server refuses to start if two functions share a pin.
+
+## Wiring (far-end Pi)
+
+Panel C of `wiring.svg`.
+
+| Part | Physical pin | BCM | Notes |
+|---|---|---|---|
+| Red LED | 16 | GPIO23 | Through a 330 ohm resistor to the LED anode |
+| Green LED | 18 | GPIO24 | Through a 330 ohm resistor to the LED anode |
+| LED cathodes | 20 (or any GND) | GND | |
+| OLED VCC / SDA / SCL / GND | 1 / 3 / 5 / 9 | 3V3 / GPIO2 / GPIO3 / GND | I2C bus 1, address 0x3C |
+
+Common-anode bi-color LEDs will not work as drawn. For other pins, add `--red-gpio` and `--green-gpio` to the `ExecStart` line of `farend-status.service`.
 
 ## Setup
 
@@ -66,9 +96,10 @@ It lights each LED, says which pin it's driving, and reports button presses.
 ```bash
 sudo bash install.sh              # service + HDMI kiosk
 sudo bash install.sh --no-kiosk   # service only (headless)
+sudo bash install.sh --oled       # SSD1306 OLED instead of the TFT
 ```
 
-This installs `ethtool`, `iperf3`, `tcpdump`, `gpiozero` and Chromium, and creates a systemd service `cabletester` that starts at boot. The HDMI kiosk is written for Raspberry Pi OS Trixie (labwc). On older X11/LXDE images, add the same Chromium command to `~/.config/lxsession/LXDE-pi/autostart`.
+This installs `ethtool`, `iperf3`, `tcpdump`, `gpiozero`, the display driver and Chromium, enables SPI (reboot once if it was off), and creates a systemd service `cabletester` that starts at boot. The HDMI kiosk is written for Raspberry Pi OS Trixie (labwc). On older X11/LXDE images, add the same Chromium command to `~/.config/lxsession/LXDE-pi/autostart`.
 
 Useful commands:
 ```bash
@@ -140,7 +171,22 @@ Notes:
 - The tester's LLDP check hears the switch, not the far-end Pi, and reports the switch name and port. LLDP frames aren't forwarded.
 - A Pi 3B far end only has a 10/100 port, so throughput through the switch tops out near 90 Mb/s. The tester judges throughput against its own link speed, so that can show a throughput WARN on a healthy cable. Use a Pi 4/5 (or a USB gigabit adapter) as the far end.
 
-### LED meanings
+### TFT display
+
+![TFT screens and test card](images/tft-screens.png)
+
+One screen, refreshed about once a second, showing the same data as the dashboard:
+
+- **Top band:** READY, TESTING with percent, PASS, WARN, FAIL or STOPPED, in color, with the link speed and duplex on the right. A progress bar runs under it during a test.
+- **Pairs:** 1-2, 3-6, 4-5 and 7-8 as OK / SUSP / BAD / N/A.
+- **Measurements:** ping, loss, errors and traffic. After a run with warnings or failures, this area alternates every 4 seconds with the list of findings, failures first.
+- **Bottom line:** the dashboard address and the port under test.
+
+`--display oled` or `--display none` changes or turns off the display. From the command line, `sudo python3 pi_cabletest.py --tft` shows a run on the TFT (default pins) and keeps the result up for 30 seconds (`--hold SEC`). `python3 tft_display.py --demo screens.png` draws every screen to a picture without hardware.
+
+If a kernel overlay in `config.txt` already drives the panel (for a boot console), the software draws through that overlay's framebuffer instead of SPI. The rotation, color and speed settings then come from the overlay, except `--tft-flip`.
+
+### LED meanings (only if you fit the optional LEDs)
 | LED | Meaning |
 |---|---|
 | Green heartbeat | Ready |
@@ -152,9 +198,9 @@ Notes:
 
 A short press starts a test; pressing during a run stops it.
 
-### OLED display
+### OLED display (with `--display oled`)
 
-The OLED works like `pi_sensors.py`: 21 columns by 4 rows, a new page every 4 seconds, but the pages show the cable under test. It runs inside the same service, so it always matches the dashboard. The OLED code lives in `pi_cabletest.py`, so the command line can drive it too, with no web server: `sudo python3 pi_cabletest.py --oled` shows the run on the OLED and leaves the result on screen for 30 seconds (`--oled-hold SEC` changes that). The state-change jump means that when a run starts or finishes the display returns to page 1.
+The OLED works like `pi_sensors.py`: 21 columns by 4 rows, a new page every 4 seconds, but the pages show the cable under test. It runs inside the same service, so it always matches the dashboard. The OLED code lives in `pi_cabletest.py`, so the command line can drive it too, with no web server: `sudo python3 pi_cabletest.py --oled` shows the run on the OLED and leaves the result on screen for 30 seconds (`--hold SEC` changes that). The state-change jump means that when a run starts or finishes the display returns to page 1.
 
 | Page | Shows |
 |---|---|
@@ -164,7 +210,7 @@ The OLED works like `pi_sensors.py`: 21 columns by 4 rows, a new page every 4 se
 | 4 | CRC/frame errors, other counters, link drops, live RX/TX Mb/s (after the first run starts) |
 | 5+ | WARN and FAIL findings, three per page (only when there are any) |
 
-Setup: wire it as in `wiring.svg`, enable I2C once (`install.sh` tries to: `sudo raspi-config nonint do_i2c 0`, reboot if it was off), and check it with `sudo i2cdetect -y 1`, which should show `3c`. Flags (server and command line): `--oled-addr` and `--oled-port` change the address and bus, and `--oled-dry-run` prints the pages to stderr instead of driving the display. The server also has `--no-oled`. `python3 pi_cabletest.py --oled-demo` prints every page for a sample bad-cable run and needs no hardware.
+Setup: wire it as in "Earlier build" above, enable I2C once (`install.sh --oled` tries to: `sudo raspi-config nonint do_i2c 0`, reboot if it was off), and check it with `sudo i2cdetect -y 1`, which should show `3c`. Flags (server and command line): `--oled-addr` and `--oled-port` change the address and bus, and `--oled-dry-run` prints the pages to stderr instead of driving the display. `python3 pi_cabletest.py --oled-demo` prints every page for a sample bad-cable run and needs no hardware.
 
 Two programs can't drive one OLED. If `pi_sensors.py` is running on this Pi, stop it first.
 
@@ -244,6 +290,7 @@ sudo python3 pi_cabletest.py                       # 20 s soak against the gatew
 sudo python3 pi_cabletest.py -d 60 -t 192.168.1.1
 sudo python3 pi_cabletest.py --iperf auto --lldp 10
 sudo python3 pi_cabletest.py --json > result.json
+sudo python3 pi_cabletest.py --tft                # also show the run on the TFT
 sudo python3 pi_cabletest.py --oled               # also show the run on the SSD1306 OLED
 ```
 Exit code: 0 = pass, 1 = warnings, 2 = failures.
@@ -273,6 +320,9 @@ Exit code: 0 = pass, 1 = warnings, 2 = failures.
 | "no link" with a good cable | Far-end Pi not powered or not booted yet. Check the port LEDs. |
 | Ping skipped ("no target") | No DHCP lease on the test port. Wait a few seconds after plugging in, or set a ping target. The tester waits up to 12 s. |
 | Shop network misbehaves after plugging in the far-end Pi | It was left in DIRECT mode and is running a DHCP server. Unplug it, then run `sudo bash farend_setup.sh --lan`. |
+| TFT blank | Does `/dev/spidev0.0` exist? If not: `sudo raspi-config nonint do_spi 0` and reboot. Check `journalctl -u cabletester` for `[tft]` lines, then run the test card (see Wiring). |
+| TFT lit but wrong colors or upside down | See the test card table under Wiring. |
+| Service stops with "pin used twice" | Two functions were given the same GPIO pin; the message names them. |
 | OLED blank | Is I2C enabled and the display seen? `sudo i2cdetect -y 1` should list `3c`. Check `journalctl -u cabletester` for `[oled]` lines. Is `pi_sensors.py` still running? `luma.oled` missing: `sudo apt install python3-luma.oled` or `sudo pip3 install --break-system-packages luma.oled`. Preview without hardware: `--oled-dry-run`. |
 | OLED text cut off or overlapping | Tell me your Pillow version (`python3 -c "import PIL; print(PIL.__version__)"`). The code switches font on newer versions, and the row spacing may need a tweak. |
 | Far-end LED stays red | iperf3 isn't listening. On the far-end Pi: `systemctl status iperf3-server` and `journalctl -u iperf3-server`. |
@@ -285,7 +335,7 @@ Exit code: 0 = pass, 1 = warnings, 2 = failures.
 | iperf3 FAIL | The far end isn't running `iperf3 -s`, or a firewall blocks TCP 5201. On the far-end Pi: `systemctl status iperf3-server`. |
 | LLDP empty | Not necessarily a bad cable. Unmanaged switches and many managed ones don't send LLDP by default. |
 | LED colours swapped | Use `--green-gpio` / `--red-gpio`, or swap the wires. Check with `--led-test`. |
-| Button does nothing | Check the wiring with `--led-test`. It must connect GPIO26 (pin 37) to GND (pin 39). |
+| Button does nothing | Check the wiring with `--led-test`. It must connect GPIO16 (pin 36) to GND (pin 34). |
 | SSH over the shop LAN drops when the far-end Pi is connected | The far-end DHCP gave the USB NIC a competing default route. On the tester: `sudo nmcli connection modify "Wired connection 2" ipv4.route-metric 600` (check the real profile name with `nmcli connection show`). |
 | Not running as root | The PHY cable test, LLDP capture and automatic link-up need root. The service runs as root. |
 

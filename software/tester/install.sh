@@ -4,6 +4,8 @@
 #
 #   sudo bash install.sh                 # service + HDMI kiosk
 #   sudo bash install.sh --no-kiosk      # service only (headless)
+#   sudo bash install.sh --oled          # SSD1306 OLED instead of the 2.0" ST7789 TFT
+#   Anything after -- goes to cabletester_server.py, e.g.  sudo bash install.sh -- --tft-flip
 #   HOTSPOT_PASS=your-password sudo -E bash install.sh --hotspot
 #
 # --hotspot turns wlan0 into an access point (SSID "CableTester", http://10.42.0.1:8080).
@@ -11,13 +13,16 @@
 set -euo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
 
-HOTSPOT=0; KIOSK=1
-for a in "$@"; do
-  case "$a" in
+HOTSPOT=0; KIOSK=1; DISPLAY_TYPE=tft; EXTRA=""
+while [ $# -gt 0 ]; do
+  case "$1" in
     --hotspot) HOTSPOT=1 ;;
     --no-kiosk) KIOSK=0 ;;
-    *) echo "unknown option: $a"; exit 1 ;;
+    --oled) DISPLAY_TYPE=oled ;;
+    --) shift; EXTRA=" $*"; break ;;
+    *) echo "unknown option: $1"; exit 1 ;;
   esac
+  shift
 done
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -26,24 +31,32 @@ USER_HOME="$(getent passwd "$USER_NAME" | cut -d: -f6)"
 PORT=8080
 export DEBIAN_FRONTEND=noninteractive
 
-[ -f "$DIR/pi_cabletest.py" ] && [ -f "$DIR/cabletester_server.py" ] || { echo "Keep install.sh next to pi_cabletest.py and cabletester_server.py"; exit 1; }
+for f in pi_cabletest.py cabletester_server.py tft_display.py; do
+  [ -f "$DIR/$f" ] || { echo "$f is missing: keep it next to install.sh"; exit 1; }
+done
 
 apt-get update
-apt-get install -y ethtool iperf3 tcpdump python3-gpiozero python3-lgpio python3-pil i2c-tools
-# OLED driver (same library as pi_sensors.py): distro package if there is one, else pip
-apt-get install -y python3-luma.oled || pip3 install --break-system-packages luma.oled
-raspi-config nonint do_i2c 0 || echo "(enable I2C yourself: sudo raspi-config -> Interface Options -> I2C)"
+apt-get install -y ethtool iperf3 tcpdump python3-gpiozero python3-lgpio python3-pil fonts-dejavu-core
+if [ "$DISPLAY_TYPE" = tft ]; then
+  apt-get install -y python3-spidev
+  raspi-config nonint do_spi 0 || echo "(enable SPI yourself: sudo raspi-config -> Interface Options -> SPI)"
+else
+  # OLED driver (same library as pi_sensors.py): distro package if there is one, else pip
+  apt-get install -y i2c-tools
+  apt-get install -y python3-luma.oled || pip3 install --break-system-packages luma.oled
+  raspi-config nonint do_i2c 0 || echo "(enable I2C yourself: sudo raspi-config -> Interface Options -> I2C)"
+fi
 if [ "$KIOSK" -eq 1 ]; then
   apt-get install -y chromium || apt-get install -y chromium-browser
 fi
 
 cat > /etc/systemd/system/cabletester.service <<EOF
 [Unit]
-Description=Pi cable tester (web dashboard + GPIO button/LEDs)
+Description=Pi cable tester (web dashboard + display + GPIO button)
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 $DIR/cabletester_server.py --port $PORT
+ExecStart=/usr/bin/python3 $DIR/cabletester_server.py --port $PORT --display $DISPLAY_TYPE$EXTRA
 WorkingDirectory=$DIR
 Restart=always
 RestartSec=3
@@ -83,5 +96,9 @@ fi
 echo
 echo "Service:   systemctl status cabletester     (logs: journalctl -u cabletester -f)"
 echo "Dashboard: http://<pi-wifi-ip>:$PORT        (HDMI shows it after next desktop login/reboot)"
-echo "OLED check: sudo i2cdetect -y 1   (should show 3c; reboot once if I2C was just enabled)"
-echo "Pin check: sudo python3 $DIR/cabletester_server.py --led-test   (stop the service first)"
+if [ "$DISPLAY_TYPE" = tft ]; then
+  echo "TFT check:  sudo systemctl stop cabletester; sudo python3 $DIR/tft_display.py --test   (reboot once if SPI was just enabled)"
+else
+  echo "OLED check: sudo i2cdetect -y 1   (should show 3c; reboot once if I2C was just enabled)"
+fi
+echo "Button check: sudo python3 $DIR/cabletester_server.py --led-test   (stop the service first)"

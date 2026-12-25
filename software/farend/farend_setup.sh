@@ -17,7 +17,7 @@
 #   test goes to a switch/wall jack and this Pi is on that same network.
 #
 # Both modes run an iperf3 server (TCP 5201, --forceflush so its output reaches the journal live)
-# and lldpd (announce every 5 s), plus the farend-status service: status LED (pins 15/22/GND 20)
+# and lldpd (announce every 5 s), plus the farend-status service: status LEDs (red pin 16, green pin 18)
 # and SSD1306 OLED (pins 1/3/5/9). The OLED shows the iperf3 server's own test output and lldpd's
 # neighbor and frame counters.
 # On the tester: DIRECT -> iperf3 server = auto.   SWITCH -> iperf3 server = this Pi's IP.

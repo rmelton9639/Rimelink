@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 """
-cabletester_server.py - web dashboard + GPIO button/LEDs for pi_cabletest.py
+cabletester_server.py - web dashboard + display + GPIO button for pi_cabletest.py
 
   * HTTP dashboard on port 8080 (phone / tablet / the Pi's own HDMI screen)
   * Push button starts / stops a test
-  * Green / red status LEDs
-  * SSD1306 128x32 I2C OLED showing the cable parameters, paged like pi_sensors.py
-    (code in pi_cabletest.py; pins 1 / 3 / 5 / 9 - see wiring.svg; --no-oled to disable)
+  * 2.0" ST7789 colour TFT showing the cable under test (tft_display.py; see wiring.svg)
+  * Optional instead of the TFT: SSD1306 128x32 I2C OLED (--display oled) and green / red LEDs
 
-Keep this file next to pi_cabletest.py. Run as root (PHY cable test, tcpdump, link-up).
+Keep this file next to pi_cabletest.py and tft_display.py. Run as root (PHY cable test, tcpdump, link-up).
 
     sudo python3 cabletester_server.py                 # normal
-    sudo python3 cabletester_server.py --led-test      # identify LED pins + check button
+    sudo python3 cabletester_server.py --led-test      # check the button (and LEDs, if set)
     sudo python3 cabletester_server.py --no-gpio       # web only (testing on a laptop)
 
 GPIO defaults (BCM numbering) - change with flags if your wiring differs:
-    Button : BCM26 = physical pin 37, other leg to GND = physical pin 39
-    Green  : BCM22 = physical pin 15   (series resistor 330R-1k per LED!)
-    Red    : BCM25 = physical pin 22
+    Button : BCM16 = physical pin 36, other leg to GND = physical pin 34
+    TFT    : DC BCM25 = pin 22, RST BCM17 = pin 11, SCL pin 23, SDA pin 19, VCC pin 1, GND pin 6
+    LEDs   : none (the TFT replaces them)
+Earlier build (OLED + LEDs, button on pin 37):
+    --display oled --button-gpio 26 --green-gpio 22 --red-gpio 25
 
-LED meaning
+LED meaning, if you fit them (series resistor 330R-1k per LED!)
     green heartbeat        idle / ready
     green fast blink       test running
     green solid            PASS
@@ -38,6 +39,7 @@ import argparse
 import json
 import os
 import re
+import signal
 import socket
 import sys
 import threading
@@ -47,6 +49,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pi_cabletest as ct  # noqa: E402
+import tft_display as tft  # noqa: E402
 
 try:
     from gpiozero import LED, Button
@@ -63,58 +66,39 @@ class Leds:
         self.g = self.r = None
         if enabled and HAVE_GPIO:
             try:
-                self.g, self.r = LED(green), LED(red)
+                self.g = LED(green) if green >= 0 else None
+                self.r = LED(red) if red >= 0 else None
             except Exception as e:
                 print(f"[gpio] LED init failed: {e}", file=sys.stderr)
                 self.g = self.r = None
 
     def set(self, mode):
-        if not self.g:
-            return
-        g, r = self.g, self.r
-        if mode == "idle":
-            g.blink(on_time=0.1, off_time=1.9)
-            r.off()
-        elif mode == "running":
-            g.blink(on_time=0.25, off_time=0.25)
-            r.off()
-        elif mode == "PASS":
-            r.off()
-            g.on()
-        elif mode == "WARN":
-            g.on()
-            r.on()
-        elif mode == "FAIL":
-            g.off()
-            r.on()
-        elif mode == "error":
-            g.off()
-            r.blink(on_time=0.15, off_time=0.15)
-        elif mode == "both":
-            g.on()
-            r.on()
-        else:
-            g.off()
-            r.off()
+        on = {"PASS": "g", "WARN": "gr", "FAIL": "r", "both": "gr"}.get(mode, "")
+        blink = {"idle": ("g", 0.1, 1.9), "running": ("g", 0.25, 0.25), "error": ("r", 0.15, 0.15)}.get(mode)
+        for name, led in (("g", self.g), ("r", self.r)):
+            if not led:
+                continue
+            if name in on:
+                led.on()
+            elif blink and blink[0] == name:
+                led.blink(on_time=blink[1], off_time=blink[2])
+            else:
+                led.off()
 
 
 def led_test(args):
     if not HAVE_GPIO:
         print("gpiozero not installed: sudo apt install python3-gpiozero python3-lgpio")
         return 1
-    g, r = LED(args.green_gpio), LED(args.red_gpio)
+    leds = [(n, LED(p), p) for n, p in (("GREEN", args.green_gpio), ("RED", args.red_gpio)) if p >= 0]
     b = Button(args.button_gpio, pull_up=True, bounce_time=0.05)
-    for name, led, pin in (("GREEN", g, args.green_gpio), ("RED", r, args.red_gpio)):
+    for name, led, pin in leds:
         print(f"{name} LED -> BCM{pin} ON for 2 s ...")
         led.on()
         time.sleep(2)
         led.off()
-    print("BOTH on for 2 s ...")
-    g.on()
-    r.on()
-    time.sleep(2)
-    g.off()
-    r.off()
+    if not leds:
+        print("no LEDs configured (--green-gpio / --red-gpio); testing the button only")
     print(f"Button on BCM{args.button_gpio}: press it now (10 s) ...")
     t0, last = time.time(), None
     while time.time() - t0 < 10:
@@ -122,8 +106,25 @@ def led_test(args):
             last = b.is_pressed
             print("  pressed" if last else "  released")
         time.sleep(0.02)
-    print("done. If an LED was the wrong colour or dark, swap/change --green-gpio / --red-gpio.")
+    print("done. LED wrong or dark: change --green-gpio / --red-gpio. Button dead: --button-gpio.")
     return 0
+
+
+def pin_clashes(args):
+    """GPIO pins given two jobs. Two outputs fighting over one pin looks like a dead display."""
+    uses = []
+    if not args.no_gpio:
+        uses = [("button", args.button_gpio), ("green LED", args.green_gpio), ("red LED", args.red_gpio)]
+    if args.display == "tft":
+        uses += [("TFT DC", args.tft_dc_gpio), ("TFT RST", args.tft_rst_gpio),
+                 ("TFT SPI", 10), ("TFT SPI", 11), ("TFT SPI", 8), ("TFT SPI", 9)]
+    elif args.display == "oled" and args.oled_port == 1:
+        uses += [("OLED I2C", 2), ("OLED I2C", 3)]
+    seen = {}
+    for name, pin in uses:
+        if pin >= 0:
+            seen.setdefault(pin, []).append(name)
+    return [f"GPIO{p}: {' and '.join(n)}" for p, n in sorted(seen.items()) if len(n) > 1]
 
 
 # ---------------------------------------------------------------- state machine
@@ -156,6 +157,7 @@ def host_urls(port, exclude):
 
 class Tester:
     def __init__(self, leds, defaults):
+        self.gpio = False             # set by main() once the button works
         self.lock = threading.RLock()
         self.leds = leds
         self.params = dict(defaults)
@@ -274,7 +276,7 @@ class Tester:
                 "elapsed": (end - self.started) if self.started else 0.0,
                 "items": items, "counts": counts, "params": self.params,
                 "history": self.history, "ifaces": ct.list_wired(),
-                "hostname": socket.gethostname(), "gpio": self.leds.g is not None,
+                "hostname": socket.gethostname(), "gpio": self.gpio,
             }
             iface = self.cur_iface or self.params.get("iface") or ct.detect_iface()
         link = link_cached(iface) if iface else None
@@ -363,18 +365,20 @@ class Handler(BaseHTTPRequestHandler):
 
 # ---------------------------------------------------------------- main
 def main():
-    ap = argparse.ArgumentParser(description="Cable tester web dashboard + GPIO button/LEDs")
+    ap = argparse.ArgumentParser(description="Cable tester web dashboard + display + GPIO button")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8080)
-    ap.add_argument("--green-gpio", type=int, default=22, help="BCM pin (default 22 = physical 15)")
-    ap.add_argument("--red-gpio", type=int, default=25, help="BCM pin (default 25 = physical 22)")
-    ap.add_argument("--button-gpio", type=int, default=26, help="BCM pin (default 26 = physical 37, GND = pin 39)")
+    ap.add_argument("--green-gpio", type=int, default=-1, help="BCM pin of a green status LED (default: none)")
+    ap.add_argument("--red-gpio", type=int, default=-1, help="BCM pin of a red status LED (default: none)")
+    ap.add_argument("--button-gpio", type=int, default=16, help="BCM pin (default 16 = physical 36, GND = pin 34)")
     ap.add_argument("--no-gpio", action="store_true")
-    ap.add_argument("--no-oled", action="store_true", help="don't drive the SSD1306 OLED")
+    ap.add_argument("--display", choices=("tft", "oled", "none"), default="tft",
+                    help="2.0\" ST7789 TFT (default), SSD1306 OLED, or none")
+    tft.add_args(ap)
     ap.add_argument("--oled-addr", default="0x3C", help="OLED I2C address (default 0x3C)")
     ap.add_argument("--oled-port", type=int, default=1, help="I2C bus number (default 1)")
-    ap.add_argument("--oled-dry-run", action="store_true", help="print the OLED pages to the log instead of driving I2C")
-    ap.add_argument("--led-test", action="store_true", help="light each LED, report button presses, exit")
+    ap.add_argument("--oled-dry-run", action="store_true", help="print the OLED pages to the log, drive no display")
+    ap.add_argument("--led-test", action="store_true", help="light each LED (if set), report button presses, exit")
     ap.add_argument("-i", "--iface", help="default test interface (default: auto)")
     ap.add_argument("-d", "--duration", type=int, default=20)
     ap.add_argument("-t", "--target")
@@ -382,12 +386,17 @@ def main():
     ap.add_argument("--lldp", type=int, default=0)
     ap.add_argument("--no-cable-test", action="store_true")
     args = ap.parse_args()
+    if args.oled_dry_run:
+        args.display = "oled"
+    clashes = pin_clashes(args)
+    if clashes:
+        ap.error("pin used twice - " + "; ".join(clashes))
 
     if args.led_test:
         return led_test(args)
 
     leds = Leds(args.green_gpio, args.red_gpio, enabled=not args.no_gpio)
-    if leds.g:                                   # power-on lamp test
+    if leds.g or leds.r:                         # power-on lamp test
         leds.set("both")
         time.sleep(0.6)
     defaults = {"iface": args.iface, "duration": max(5, args.duration), "target": args.target,
@@ -399,31 +408,36 @@ def main():
         try:
             btn = Button(args.button_gpio, pull_up=True, bounce_time=0.05)
             btn.when_pressed = tester.toggle
+            tester.gpio = True
         except Exception as e:
             print(f"[gpio] button init failed: {e}", file=sys.stderr)
     elif not args.no_gpio:
         print("[gpio] gpiozero missing - web only (sudo apt install python3-gpiozero python3-lgpio)", file=sys.stderr)
 
-    oled = None
-    if not args.no_oled:
-        oled = ct.OledThread(lambda: tester.snapshot(args.port),
-                             address=int(args.oled_addr, 0), port=args.oled_port,
-                             dry_run=args.oled_dry_run)
-        oled.start()
+    display = None
+    if args.display == "tft":
+        display = tft.TftThread(lambda: tester.snapshot(args.port), **tft.opts_from(args))
+    elif args.display == "oled":
+        display = ct.OledThread(lambda: tester.snapshot(args.port),
+                                address=int(args.oled_addr, 0), port=args.oled_port,
+                                dry_run=args.oled_dry_run)
+    if display:
+        display.start()
 
     Handler.tester, Handler.port = tester, args.port
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"cable tester dashboard on http://{args.host}:{args.port}  (button BCM{args.button_gpio}, "
-          f"green BCM{args.green_gpio}, red BCM{args.red_gpio})", flush=True)
+          f"display {args.display})", flush=True)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))      # systemctl stop: blank the display on the way out
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
         tester.stop()
-        if oled:
-            oled.stop()
-            oled.join(3)
+        if display:
+            display.stop()
+            display.join(3)
         leds.set("off")
         httpd.server_close()
     return 0
